@@ -16,31 +16,30 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${PROFILE.name} | Desarrollo de Software, Ciberseguridad y Cloud`,
+  title: `${PROFILE.name} | Desarrollo de Software, IA y Orquestación de Agentes`,
   description:
-    "Portafolio profesional de Sebastian Ruiz Chavarro — Tecnólogo en Análisis y Desarrollo de Software (SENA) y Estudiante de Etapa Final de Ingeniería de Software (UNIMINUTO). Desarrollo de Software, Ciberseguridad, Cloud y Contenedores.",
+    "Portafolio profesional de Sebastian Ruiz Chavarro. Desarrollo de software, desarrollo con inteligencia artificial y orquestación de agentes. Proyectos en producción como ShearGrid y Galardón Javier Darío Restrepo 2026.",
   keywords: [
     "Sebastian Ruiz Chavarro",
     "Desarrollo de Software",
-    "Ciberseguridad",
-    "Cloud",
-    "Docker",
-    "Orca",
-    "Linux",
-    "AWS Amplify",
+    "Inteligencia Artificial",
+    "Orquestación de Agentes",
+    "Java",
     "ShearGrid",
+    "Next.js",
+    "AWS Amplify",
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.links.github }],
   openGraph: {
-    title: `${PROFILE.name} | Desarrollo de Software, Ciberseguridad y Cloud`,
-    description: PROFILE.bio,
+    title: `${PROFILE.name} | Desarrollo de Software, IA y Orquestación de Agentes`,
+    description: PROFILE.headline,
     type: "website",
     locale: "es_CO",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#08080A",
 };
 
 export default function RootLayout({
@@ -53,7 +52,7 @@ export default function RootLayout({
       lang="es"
       className={`${inter.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#09090B] font-sans text-zinc-100 antialiased">
+      <body className="min-h-screen bg-[#08080A] font-sans text-zinc-100 antialiased">
         {children}
       </body>
     </html>

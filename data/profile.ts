@@ -2,30 +2,20 @@ export interface ProfileLinks {
   github: string;
   linkedin: string;
   email: string;
-  platzi: string;
 }
 
 export interface EducationItem {
   id: string;
   degree: string;
   institution: string;
-  period: string;
   status: string;
-  summary: string;
 }
 
-export interface CapabilityPillar {
+export interface FocusPillar {
   id: string;
+  eyebrow: string;
   title: string;
-  summary: string;
-  highlights: string[];
-}
-
-export interface CertificateAsset {
-  title: string;
-  institution: string;
-  primarySrc: string;
-  fallbackSrc: string;
+  description: string;
 }
 
 export interface Profile {
@@ -33,14 +23,13 @@ export interface Profile {
   shortName: string;
   initials: string;
   avatarUrl: string;
-  primaryTitle: string;
+  headline: string;
   focusLabel: string;
   bio: string;
   location: string;
   links: ProfileLinks;
   education: EducationItem[];
-  technologistCertificate: CertificateAsset;
-  capabilities: CapabilityPillar[];
+  focusPillars: FocusPillar[];
 }
 
 export const PROFILE: Profile = {
@@ -48,83 +37,52 @@ export const PROFILE: Profile = {
   shortName: "Sebastian Ruiz",
   initials: "SR",
   avatarUrl: "/avatar.jpg",
-  primaryTitle:
-    "Tecnólogo en Análisis y Desarrollo de Software (SENA) · Etapa Final de Ingeniería de Software (UNIMINUTO)",
-  focusLabel: "Desarrollo de Software · Ciberseguridad · Cloud",
-  bio: "Construyo soluciones de software confiables integrando desarrollo backend y full-stack, criterios de ciberseguridad (control de accesos, redes, buenas prácticas y administración en Linux), entornos cloud y contenedores (Docker, Orca y despliegue en la nube) y flujos de ingeniería potenciados con inteligencia artificial.",
+  focusLabel:
+    "Desarrollo de Software · Inteligencia Artificial · Orquestación de Agentes",
+  headline:
+    "Construyo software moderno, flujos con inteligencia artificial y sistemas de agentes orientados a producción.",
+  bio: "Desarrollador de software enfocado en crear productos claros, mantenibles y escalables —incluyendo sistemas robustos en Java cuando la arquitectura lo exige— potenciando el ciclo completo de ingeniería mediante desarrollo asistido por IA y orquestación de agentes.",
   location: "Villavicencio, Meta, Colombia",
   links: {
     github: "https://github.com/Sebasrc2702",
     linkedin: "https://www.linkedin.com/in/sebastianruizchavarro",
     email: "sebitas1gabriela@gmail.com",
-    platzi: "https://platzi.com/@sebitas1gabriela/",
   },
   education: [
     {
       id: "uniminuto",
-      degree: "Ingeniería de Software",
-      institution: "Corporación Universitaria Minuto de Dios (UNIMINUTO)",
-      period: "Etapa final · En curso",
-      status: "Homologación",
-      summary:
-        "Profundización en arquitectura de software, ingeniería web, bases de datos avanzadas, sistemas operativos y redes.",
+      degree: "Ingeniería de Software (Etapa final)",
+      institution: "UNIMINUTO",
+      status: "En curso",
     },
     {
       id: "sena",
       degree: "Tecnólogo en Análisis y Desarrollo de Software (ADSO)",
-      institution: "SENA — Centro de Industria y Servicios del Meta",
-      period: "Graduado",
+      institution: "SENA",
       status: "Titulado",
-      summary:
-        "Base sólida en ciclo de vida del software, diseño relacional de datos, lógica backend y construcción de aplicaciones web.",
     },
   ],
-  technologistCertificate: {
-    title: "Certificación de Tecnólogo en Análisis y Desarrollo de Software",
-    institution: "SENA — Centro de Industria y Servicios del Meta",
-    primarySrc: "/certificado-tecnologo.jpg",
-    fallbackSrc: "/certificado-tecnologo.png",
-  },
-  capabilities: [
+  focusPillars: [
     {
       id: "software",
+      eyebrow: "01 · Ingeniería",
       title: "Desarrollo de Software",
-      summary:
-        "Diseño y construcción de aplicaciones web, APIs REST y sistemas multi-tenant con código limpio, mantenible y orientado a producción.",
-      highlights: [
-        "Arquitectura backend y modelado de datos relacionales",
-        "Diseño modular orientado a escalabilidad y mantenibilidad",
-      ],
-    },
-    {
-      id: "security",
-      title: "Ciberseguridad",
-      summary:
-        "Aplicación práctica de seguridad desde el diseño: control de accesos, aislamiento de datos, redes y operación segura sobre Linux.",
-      highlights: [
-        "Control de accesos por roles (RBAC) y aislamiento multi-tenant (RLS)",
-        "Fundamentos de redes, protocolos y administración segura en Linux",
-      ],
-    },
-    {
-      id: "cloud",
-      title: "Cloud & Contenedores",
-      summary:
-        "Empaquetado reproducible, operación en contenedores y despliegue continuo de aplicaciones en entornos cloud modernos.",
-      highlights: [
-        "Docker, flujos de trabajo con herramientas como Orca y Linux",
-        "Despliegue continuo en la nube (AWS Amplify y Vercel)",
-      ],
+      description:
+        "Diseño y construcción de aplicaciones web, plataformas SaaS y sistemas robustos (incluyendo backend en Java cuando el dominio lo requiere) con foco en claridad, arquitectura limpia y resultados reales en producción.",
     },
     {
       id: "ai",
-      title: "Ingeniería potenciada con IA",
-      summary:
-        "Uso práctico de inteligencia artificial aplicada al ciclo de desarrollo para acelerar diseño, implementación, pruebas y documentación.",
-      highlights: [
-        "Flujos asistidos con IA manteniendo criterio arquitectónico y revisión rigurosa",
-        "Iteración rápida de prototipos a sistemas listos para producción",
-      ],
+      eyebrow: "02 · Inteligencia Artificial",
+      title: "Desarrollo con IA",
+      description:
+        "Integración práctica de modelos e herramientas de inteligencia artificial en el desarrollo de producto: desde el diseño y prototipado hasta la implementación, validación y entrega continua con criterio técnico.",
+    },
+    {
+      id: "agents",
+      eyebrow: "03 · Automatización",
+      title: "Orquestación de Agentes",
+      description:
+        "Diseño de flujos de trabajo con agentes autónomos y especializados para automatizar tareas técnicas, coordinar procesos complejos y multiplicar la velocidad de entrega sin sacrificar control ni calidad.",
     },
   ],
 };

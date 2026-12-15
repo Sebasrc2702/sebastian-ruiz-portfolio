@@ -42,24 +42,24 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative flex h-full w-full max-w-2xl flex-col border-l border-zinc-800 bg-[#09090B] shadow-2xl"
+        className="relative flex h-full w-full max-w-2xl flex-col border-l border-white/10 bg-[#0A0A0D] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-800 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] bg-[#111116] px-6 py-5">
           <div>
-            <p className="text-xs text-zinc-400">
+            <p className="font-mono text-xs text-zinc-400">
               {project.category} · {project.status} · {project.year}
             </p>
             <h2
               id="project-modal-title"
-              className="mt-1 text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl"
+              className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl"
             >
               {project.title}
             </h2>
@@ -69,7 +69,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Cerrar detalle del proyecto"
-            className="rounded-lg border border-zinc-800 p-2 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+            className="rounded-xl border border-white/10 bg-white/[0.03] p-2 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -90,10 +90,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     key={`${project.slug}-img-${index}`}
                     type="button"
                     onClick={() => setActiveImageIndex(index)}
-                    className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-colors ${
+                    className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition-colors ${
                       index === activeImageIndex
                         ? "border-[#3B82F6] bg-[#3B82F6]/15 text-[#3B82F6]"
-                        : "border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                        : "border-white/10 text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
                     Vista {index + 1}
@@ -107,9 +107,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.summary}
           </p>
 
-          <div className="space-y-6 border-t border-zinc-800/80 pt-6">
+          <div className="space-y-6 border-t border-white/[0.08] pt-6">
             <section>
-              <h3 className="text-sm font-semibold text-zinc-100">
+              <h3 className="text-sm font-semibold text-white">
                 Problema resuelto
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
@@ -118,8 +118,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </section>
 
             <section>
-              <h3 className="text-sm font-semibold text-zinc-100">
-                Arquitectura y decisiones técnicas
+              <h3 className="text-sm font-semibold text-white">
+                Arquitectura y decisiones clave
               </h3>
               <ul className="mt-3 space-y-2.5">
                 {project.architectureHighlights.map((item) => (
@@ -139,7 +139,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {project.modules && project.modules.length > 0 && (
               <section>
-                <h3 className="text-sm font-semibold text-zinc-100">
+                <h3 className="text-sm font-semibold text-white">
                   Módulos implementados
                 </h3>
                 <ul className="mt-3 space-y-1.5 text-sm text-zinc-400">
@@ -150,17 +150,33 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </section>
             )}
 
+            {project.dsmsp && (
+              <section className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4">
+                <h3 className="text-sm font-semibold text-white">
+                  Integración DSMSP
+                </h3>
+                {project.dsmsp.role && (
+                  <p className="mt-1 text-xs text-zinc-400">
+                    {project.dsmsp.role}
+                  </p>
+                )}
+                <code className="mt-2 block truncate rounded-md bg-black/50 px-2.5 py-1.5 font-mono text-xs text-zinc-300">
+                  {project.dsmsp.endpointOrCommand}
+                </code>
+              </section>
+            )}
+
             <section>
-              <h3 className="text-sm font-semibold text-zinc-100">
-                Enfoque técnico
+              <h3 className="text-sm font-semibold text-white">
+                Enfoque del proyecto
               </h3>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {project.highlights.map((item) => (
                   <span
-                    key={tech}
-                    className="rounded-md bg-zinc-900 px-2.5 py-1 font-mono text-xs text-zinc-300"
+                    key={item}
+                    className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-zinc-200"
                   >
-                    {tech}
+                    {item}
                   </span>
                 ))}
               </div>
@@ -168,11 +184,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-[#111114] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#111116] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-zinc-800 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-white"
+            className="rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
           >
             Cerrar
           </button>
@@ -183,7 +199,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-900"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08]"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 Repositorio
@@ -194,10 +210,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white shadow-sm shadow-[#3B82F6]/25 transition-colors hover:bg-blue-500"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                Ver en vivo
+                Visitar sitio web
               </a>
             )}
           </div>

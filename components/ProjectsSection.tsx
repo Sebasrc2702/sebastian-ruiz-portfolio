@@ -29,7 +29,6 @@ export function ProjectsSection({
   const rangeStart = projects.length === 0 ? 0 : (safePage - 1) * pageSize + 1;
   const rangeEnd = Math.min(safePage * pageSize, projects.length);
 
-  // 2 columnas amplias para 2 proyectos; escala automáticamente a 3 columnas con 3+
   const gridColsClass =
     paginatedProjects.length >= 3
       ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
@@ -38,35 +37,32 @@ export function ProjectsSection({
   return (
     <section
       id="proyectos"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
     >
-      {/* Encabezado limpio */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-wider text-[#3B82F6]">
-            Proyectos
+          <p className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
+            Proyectos destacados
           </p>
-          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-            Trabajo reciente y repositorios en producción
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Productos en vivo y arquitectura real
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">
-            Proyectos reales publicados en mi GitHub. Selecciona cualquiera para
-            ver su arquitectura, decisiones técnicas y enlaces directos.
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Cada proyecto incluye acceso directo al sitio web, detalle técnico y
+            código fuente en GitHub.
           </p>
         </div>
 
-        <p className="text-xs text-zinc-500">
+        <p className="font-mono text-xs text-zinc-500">
           Mostrando{" "}
-          <span className="font-medium text-zinc-300">
+          <span className="font-medium text-zinc-200">
             {rangeStart}–{rangeEnd}
           </span>{" "}
-          de <span className="font-medium text-zinc-300">{projects.length}</span>{" "}
-          {projects.length === 1 ? "proyecto" : "proyectos"}
+          de <span className="font-medium text-zinc-200">{projects.length}</span>
         </p>
       </div>
 
-      {/* Cuadrícula de proyectos */}
-      <div className={`mt-10 grid gap-8 ${gridColsClass}`}>
+      <div className={`mt-12 grid gap-8 ${gridColsClass}`}>
         {paginatedProjects.map((project) => (
           <ProjectCard
             key={project.slug}
@@ -76,10 +72,10 @@ export function ProjectsSection({
         ))}
       </div>
 
-      {/* Paginación amigable */}
+      {/* Paginación amigable preparada para crecer */}
       <nav
         aria-label="Paginación de proyectos"
-        className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-800/80 pt-6"
+        className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6"
       >
         <p className="text-xs text-zinc-500">
           Página <span className="font-medium text-zinc-200">{safePage}</span> de{" "}
@@ -91,7 +87,7 @@ export function ProjectsSection({
             type="button"
             disabled={safePage <= 1}
             onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Anterior
@@ -109,7 +105,7 @@ export function ProjectsSection({
                 className={`min-w-[32px] rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   isActive
                     ? "border-[#3B82F6] bg-[#3B82F6] text-white"
-                    : "border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"
+                    : "border-white/10 text-zinc-400 hover:border-white/20 hover:text-zinc-100"
                 }`}
               >
                 {pageNumber}
@@ -123,7 +119,7 @@ export function ProjectsSection({
             onClick={() =>
               setCurrentPage((page) => Math.min(totalPages, page + 1))
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Siguiente
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -131,7 +127,6 @@ export function ProjectsSection({
         </div>
       </nav>
 
-      {/* Drawer lateral detallado */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

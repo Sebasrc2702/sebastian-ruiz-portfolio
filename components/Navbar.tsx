@@ -8,21 +8,21 @@ import { PROFILE } from "@/data/profile";
 const NAV_ITEMS = [
   { href: "#perfil", label: "Inicio" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#formacion", label: "Formación" },
   { href: "#enfoque", label: "Enfoque" },
+  { href: "#contacto", label: "Contacto" },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/90 bg-white/95 text-zinc-900 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-zinc-200/90 bg-white/95 text-zinc-900 shadow-[0_1px_12px_rgba(0,0,0,0.06)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="#perfil"
           className="group inline-flex items-center gap-3 focus:outline-none"
         >
-          <span className="relative h-9 w-9 overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 ring-2 ring-transparent transition-all group-hover:ring-blue-500/30">
+          <span className="relative h-9 w-9 overflow-hidden rounded-full border border-zinc-200 bg-zinc-100 ring-2 ring-transparent transition-all duration-200 group-hover:ring-blue-500/30">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={PROFILE.avatarUrl}
@@ -35,7 +35,7 @@ export function Navbar() {
               {PROFILE.shortName}
             </span>
             <span className="text-xs text-zinc-500">
-              Software · Ciberseguridad · Cloud
+              Software · IA · Agentes
             </span>
           </span>
         </Link>
@@ -58,7 +58,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <a
             href={`mailto:${PROFILE.links.email}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#3B82F6] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-all hover:bg-[#3B82F6] sm:text-sm"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Contactar</span>
